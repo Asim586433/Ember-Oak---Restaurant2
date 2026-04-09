@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ember & Oak — Modern American restaurant group with three locations. Wood-fired seasonal cuisine, craft cocktails, and curated wines. Reserve your table today.">
+    <meta name="keywords" content="Ember and Oak, modern American restaurant, wood-fired cuisine, seasonal menu, fine dining, restaurant reservations, downtown restaurant, private dining, craft cocktails">
+    <meta name="author" content="Ember & Oak Restaurant Group">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Ember & Oak — Where Fire Meets Flavor">
+    <meta property="og:description" content="Modern American wood-fired cuisine across three locations. Reserve your table.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.emberandoak.com">
+    <meta property="og:image" content="https://picsum.photos/seed/ember-hero-og/1200/630.jpg">
+    <meta name="geo.region" content="US-NY">
+    <meta name="geo.placename" content="New York">
+    <title>Ember & Oak — Modern American Wood-Fired Cuisine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg-primary:#1a1714;--bg-secondary:#2a2420;--bg-surface:#f5f0eb;
+            --accent:#c8956c;--accent-hover:#b37d55;--text-primary:#f5f0eb;
+            --text-secondary:#a89b8c;--text-dark:#2a2420;--sage:#6b8f71;
+            --border:rgba(200,149,108,0.2);--border-light:rgba(200,149,108,0.1);
+            --font-heading:'Playfair Display',Georgia,serif;
+            --font-body:'DM Sans',system-ui,sans-serif;
+            --container:1200px;--radius:8px;--radius-lg:16px;
+            --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        html{scroll-behavior:smooth;font-size:16px}
+        body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+        img{max-width:100%;height:auto;display:block}
+        a{text-decoration:none;color:inherit;transition:color var(--transition)}
+        button{cursor:pointer;border:none;background:none;font-family:inherit}
+        ul,ol{list-style:none}
+        .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+        h1,h2,h3,h4{font-family:var(--font-heading);font-weight:500;line-height:1.15}
+        .section-label{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+        .section-title{font-size:clamp(2rem,5vw,3.5rem);color:var(--text-primary);margin-bottom:20px}
+        .section-subtitle{font-size:1.1rem;color:var(--text-secondary);max-width:560px;line-height:1.7;font-weight:300}
+        .cream-bg{background:var(--bg-surface);color:var(--text-dark)}
+        .cream-bg .section-title{color:var(--text-dark)}
+        .cream-bg .section-subtitle{color:#6b5e52}
+        .cream-bg .section-label{color:var(--accent-hover)}
+
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+        @keyframes slideInRight{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+        @keyframes slideOutRight{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(100%)}}
+        .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-delay-1{transition-delay:0.1s}.reveal-delay-2{transition-delay:0.2s}
+        .reveal-delay-3{transition-delay:0.3s}.reveal-delay-4{transition-delay:0.4s}
+
+        /* NAV */
+        .nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all var(--transition)}
+        .nav.scrolled{background:rgba(26,23,20,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:12px 0;border-bottom:1px solid var(--border-light)}
+        .nav-inner{display:flex;align-items:center;justify-content:space-between}
+        .nav-logo{font-family:var(--font-heading);font-size:1.4rem;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+        .nav-logo .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+        .nav-links{display:flex;align-items:center;gap:36px}
+        .nav-links a{font-size:13px;font-weight:500;letter-spacing:0.5px;color:var(--text-secondary);position:relative}
+        .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width var(--transition)}
+        .nav-links a:hover{color:var(--text-primary)}.nav-links a:hover::after{width:100%}
+        .nav-cta{background:var(--accent)!important;color:var(--bg-primary)!important;padding:10px 24px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:0.5px;transition:all var(--transition)}
+        .nav-cta:hover{background:var(--accent-hover)!important;transform:translateY(-1px)}.nav-cta::after{display:none!important}
+        .nav-toggle{display:none;flex-direction:column;gap:5px;width:28px;padding:4px 0}
+        .nav-toggle span{display:block;height:2px;background:var(--text-primary);border-radius:2px;transition:all var(--transition)}
+        .nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .nav-toggle.active span:nth-child(2){opacity:0}
+        .nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,23,20,0.98);backdrop-filter:blur(30px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity var(--transition)}
+        .mobile-menu.open{opacity:1;pointer-events:all}
+        .mobile-menu a{font-family:var(--font-heading);font-size:2rem;color:var(--text-primary);transition:color var(--transition)}
+        .mobile-menu a:hover{color:var(--accent)}
+
+        /* HERO */
+        .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+        .hero-bg{position:absolute;inset:0;z-index:0}
+        .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.4}
+        .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,23,20,0.3) 0%,rgba(26,23,20,0.6) 50%,var(--bg-primary) 100%);z-index:1}
+        .hero-content{position:relative;z-index:2;max-width:720px;padding-top:120px;padding-bottom:80px;animation:fadeInUp 1s ease-out}
+        .hero-label{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;display:inline-flex;align-items:center;gap:12px}
+        .hero-label::before{content:'';width:40px;height:1px;background:var(--accent)}
+        .hero h1{font-size:clamp(3rem,8vw,5.5rem);font-weight:400;line-height:1.05;margin-bottom:24px;color:var(--text-primary)}
+        .hero h1 em{font-style:italic;color:var(--accent)}
+        .hero-desc{font-size:1.15rem;color:var(--text-secondary);line-height:1.8;max-width:520px;margin-bottom:40px;font-weight:300}
+        .hero-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+        .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg-primary);padding:16px 36px;border-radius:100px;font-size:14px;font-weight:600;letter-spacing:0.5px;transition:all var(--transition)}
+        .btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,149,108,0.3)}
+        .btn-secondary{display:inline-flex;align-items:center;gap:10px;color:var(--text-primary);padding:16px 36px;border-radius:100px;font-size:14px;font-weight:500;border:1px solid var(--border);transition:all var(--transition)}
+        .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+        .btn-secondary-dark{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--text-primary);padding:12px 20px;border-radius:100px;font-size:12px;font-weight:500;border:1px solid var(--border);transition:all var(--transition)}
+        .btn-secondary-dark:hover{border-color:var(--accent);color:var(--accent)}
+        .hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-secondary);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:fadeIn 1.5s ease-out 0.8s both}
+        .hero-scroll .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:pulse 2s ease-in-out infinite}
+
+        /* TRUST BAR */
+        .trust-bar{padding:48px 0;border-bottom:1px solid var(--border-light)}
+        .trust-items{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:48px}
+        .trust-item{display:flex;align-items:center;gap:10px;color:var(--text-secondary);font-size:13px;font-weight:500;letter-spacing:0.5px}
+        .trust-item .iconify{font-size:20px;color:var(--accent)}
+
+        /* DISHES */
+        .dishes{padding:120px 0}
+        .dishes-header{text-align:center;margin-bottom:64px}
+        .dishes-header .section-subtitle{margin:0 auto}
+        .dishes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .dish-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;cursor:pointer}
+        .dish-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s ease}
+        .dish-card:hover img{transform:scale(1.08)}
+        .dish-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,23,20,0.9) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;transition:background var(--transition)}
+        .dish-card:hover .dish-card-overlay{background:linear-gradient(to top,rgba(26,23,20,0.95) 0%,rgba(26,23,20,0.2) 60%)}
+        .dish-card-tag{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+        .dish-card-name{font-family:var(--font-heading);font-size:1.5rem;margin-bottom:8px}
+        .dish-card-desc{font-size:0.875rem;color:var(--text-secondary);line-height:1.6;opacity:0;transform:translateY(10px);transition:all var(--transition)}
+        .dish-card:hover .dish-card-desc{opacity:1;transform:translateY(0)}
+        .dish-card-price{position:absolute;top:24px;right:24px;background:rgba(26,23,20,0.7);backdrop-filter:blur(10px);padding:8px 16px;border-radius:100px;font-size:14px;font-weight:600;color:var(--accent);border:1px solid var(--border)}
+
+        /* EXPERIENCE */
+        .experience{padding:120px 0}
+        .experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+        .experience-image{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5}
+        .experience-image img{width:100%;height:100%;object-fit:cover}
+        .experience-image-badge{position:absolute;bottom:32px;left:32px;background:rgba(26,23,20,0.8);backdrop-filter:blur(20px);padding:20px 28px;border-radius:var(--radius);border:1px solid var(--border)}
+        .experience-image-badge .number{font-family:var(--font-heading);font-size:2.5rem;color:var(--accent);line-height:1}
+        .experience-image-badge .label{font-size:12px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+        .experience-content .section-subtitle{margin-bottom:40px}
+        .experience-features{display:flex;flex-direction:column;gap:24px;margin-bottom:40px}
+        .experience-feature{display:flex;gap:16px;align-items:flex-start}
+        .experience-feature .icon-wrap{width:44px;height:44px;min-width:44px;background:var(--bg-secondary);border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-light)}
+        .experience-feature .iconify{font-size:20px;color:var(--accent)}
+        .experience-feature h4{font-family:var(--font-body);font-size:0.95rem;font-weight:600;margin-bottom:4px}
+        .experience-feature p{font-size:0.875rem;color:var(--text-secondary);line-height:1.6}
+
+        /* MENU */
+        .menu-section{padding:120px 0}
+        .menu-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:24px}
+        .menu-tabs{display:flex;gap:4px;background:rgba(42,36,32,0.08);border-radius:100px;padding:4px}
+        .cream-bg .menu-tabs{background:rgba(42,36,32,0.06)}
+        .menu-tab{padding:10px 24px;border-radius:100px;font-size:13px;font-weight:600;color:#6b5e52;transition:all var(--transition)}
+        .menu-tab.active{background:var(--accent);color:white}
+        .menu-tab:hover:not(.active){color:var(--text-dark)}
+        .menu-category{display:none}.menu-category.active{display:grid;gap:0}
+        .menu-item{display:flex;align-items:flex-start;justify-content:space-between;padding:24px 0;border-bottom:1px solid rgba(42,36,32,0.1);gap:20px;transition:all var(--transition)}
+        .menu-item:hover{padding-left:12px}
+        .menu-item-info{flex:1}
+        .menu-item-name{font-family:var(--font-heading);font-size:1.15rem;color:var(--text-dark);margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .menu-item-name .badge{font-family:var(--font-body);font-size:9px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:4px;text-transform:uppercase}
+        .badge-gf{background:#e8f5e9;color:#2e7d32}.badge-v{background:#fff3e0;color:#e65100}.badge-vg{background:#e8f5e9;color:#2e7d32}
+        .menu-item-desc{font-size:0.875rem;color:#6b5e52;line-height:1.6}
+        .menu-item-price{font-family:var(--font-heading);font-size:1.15rem;color:var(--accent-hover);white-space:nowrap;padding-top:2px}
+        .menu-cta-wrap{text-align:center;margin-top:48px}
+
+        /* LOCATIONS */
+        .locations{padding:120px 0}
+        .locations-header{text-align:center;margin-bottom:64px}
+        .locations-header .section-subtitle{margin:0 auto}
+        .locations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .location-card{background:var(--bg-secondary);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-light);transition:all var(--transition)}
+        .location-card:hover{transform:translateY(-4px);border-color:var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+        .location-card-img{height:220px;overflow:hidden}
+        .location-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+        .location-card:hover .location-card-img img{transform:scale(1.05)}
+        .location-card-body{padding:32px}
+        .location-card-name{font-family:var(--font-heading);font-size:1.4rem;margin-bottom:4px}
+        .location-card-neighborhood{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+        .location-card-details{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+        .location-detail{display:flex;align-items:flex-start;gap:10px;font-size:0.875rem;color:var(--text-secondary)}
+        .location-detail .iconify{font-size:16px;color:var(--accent);margin-top:2px;min-width:16px}
+        .location-card-actions{display:flex;gap:10px}
+        .location-card-actions .btn-primary,.location-card-actions .btn-secondary-dark{padding:12px 20px;font-size:12px;flex:1}
+
+        /* TESTIMONIALS */
+        .testimonials{padding:120px 0}
+        .testimonials-header{text-align:center;margin-bottom:64px}
+        .testimonials-header .section-subtitle{margin:0 auto}
+        .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+        .testimonial-card{background:white;padding:36px;border-radius:var(--radius-lg);border:1px solid rgba(42,36,32,0.06);transition:all var(--transition)}
+        .testimonial-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.06)}
+        .testimonial-stars{display:flex;gap:2px;margin-bottom:20px}
+        .testimonial-stars .iconify{font-size:16px;color:#f59e0b}
+        .testimonial-text{font-size:1rem;color:#4a4039;line-height:1.8;margin-bottom:24px;font-style:italic}
+        .testimonial-author{display:flex;align-items:center;gap:12px}
+        .testimonial-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover}
+        .testimonial-name{font-size:0.9rem;font-weight:600;color:var(--text-dark)}
+        .testimonial-source{font-size:0.8rem;color:#9a8d80}
+
+        /* EVENTS */
+        .events{padding:120px 0}
+        .events-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+        .events-content .section-subtitle{margin-bottom:32px}
+        .events-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+        .event-feature{display:flex;align-items:center;gap:10px;font-size:0.9rem;color:var(--text-secondary)}
+        .event-feature .iconify{font-size:18px;color:var(--sage)}
+        .events-image{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3}
+        .events-image img{width:100%;height:100%;object-fit:cover}
+
+        /* NEWSLETTER */
+        .newsletter{padding:100px 0}
+        .newsletter-box{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:72px;text-align:center;border:1px solid var(--border-light);position:relative;overflow:hidden}
+        .newsletter-box::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(200,149,108,0.1),transparent 70%);border-radius:50%}
+        .newsletter-box h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:16px;position:relative}
+        .newsletter-box p{color:var(--text-secondary);margin-bottom:36px;font-size:1rem;max-width:480px;margin-left:auto;margin-right:auto;position:relative}
+        .newsletter-form{display:flex;gap:12px;max-width:460px;margin:0 auto;position:relative}
+        .newsletter-form input{flex:1;padding:16px 24px;border-radius:100px;border:1px solid var(--border);background:rgba(26,23,20,0.6);color:var(--text-primary);font-family:var(--font-body);font-size:14px;outline:none;transition:border-color var(--transition)}
+        .newsletter-form input::placeholder{color:var(--text-secondary)}
+        .newsletter-form input:focus{border-color:var(--accent)}
+        .newsletter-form button{padding:16px 32px;border-radius:100px;background:var(--accent);color:var(--bg-primary);font-size:14px;font-weight:600;transition:all var(--transition);white-space:nowrap}
+        .newsletter-form button:hover{background:var(--accent-hover)}
+
+        /* CONTACT */
+        .contact{padding:120px 0}
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+        .contact-info-items{display:flex;flex-direction:column;gap:28px;margin-top:36px}
+        .contact-info-item{display:flex;gap:16px;align-items:flex-start}
+        .contact-info-item .icon-wrap{width:48px;height:48px;min-width:48px;background:rgba(200,149,108,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center}
+        .contact-info-item .iconify{font-size:22px;color:var(--accent-hover)}
+        .contact-info-item h4{font-family:var(--font-body);font-size:0.9rem;font-weight:600;color:var(--text-dark);margin-bottom:4px}
+        .contact-info-item p,.contact-info-item a{font-size:0.9rem;color:#6b5e52;line-height:1.6}
+        .contact-info-item a:hover{color:var(--accent-hover)}
+        .contact-form-wrap{background:white;padding:40px;border-radius:var(--radius-lg);border:1px solid rgba(42,36,32,0.06)}
+        .contact-form-wrap .form-group input,.contact-form-wrap .form-group select,.contact-form-wrap .form-group textarea{background:var(--bg-surface);border-color:rgba(42,36,32,0.12);color:var(--text-dark)}
+        .contact-form-wrap .form-group input::placeholder,.contact-form-wrap .form-group textarea::placeholder{color:#a89b8c}
+        .contact-form-wrap .form-group input:focus,.contact-form-wrap .form-group select:focus,.contact-form-wrap .form-group textarea:focus{border-color:var(--accent)}
+        .contact-form-wrap .form-group label{color:#6b5e52}
+        .contact-submit{width:100%;padding:16px;border-radius:100px;background:var(--text-dark);color:var(--bg-surface);font-size:14px;font-weight:600;letter-spacing:0.5px;transition:all var(--transition);margin-top:8px}
+        .contact-submit:hover{background:var(--accent-hover)}
+
+        /* FOOTER */
+        .footer{padding:80px 0 40px;border-top:1px solid var(--border-light)}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+        .footer-brand .nav-logo{margin-bottom:16px}
+        .footer-brand p{color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin-bottom:24px;max-width:300px}
+        .footer-social{display:flex;gap:12px}
+        .footer-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all var(--transition)}
+        .footer-social a:hover{border-color:var(--accent);color:var(--accent);background:rgba(200,149,108,0.1)}
+        .footer-social a .iconify{font-size:18px}
+        .footer-col h4{font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-primary);margin-bottom:20px}
+        .footer-col a{display:block;color:var(--text-secondary);font-size:0.9rem;margin-bottom:12px;transition:color var(--transition);cursor:pointer}
+        .footer-col a:hover{color:var(--accent)}
+        .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:32px;border-top:1px solid var(--border-light);flex-wrap:wrap;gap:16px}
+        .footer-bottom p{font-size:0.8rem;color:var(--text-secondary)}
+        .footer-bottom-links{display:flex;gap:24px}
+        .footer-bottom-links a{font-size:0.8rem;color:var(--text-secondary);cursor:pointer}
+        .footer-bottom-links a:hover{color:var(--accent)}
+
+        /* MODALS — SHARED */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity var(--transition)}
+        .modal-overlay.open{opacity:1;pointer-events:all}
+        .modal{background:var(--bg-secondary);border-radius:var(--radius-lg);border:1px solid var(--border);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;transform:translateY(20px) scale(0.97);transition:transform var(--transition)}
+        .modal-overlay.open .modal{transform:translateY(0) scale(1)}
+        .modal-header{display:flex;align-items:center;justify-content:space-between;padding:28px 32px;border-bottom:1px solid var(--border-light)}
+        .modal-header h3{font-size:1.3rem}
+        .modal-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all var(--transition)}
+        .modal-close:hover{border-color:var(--accent);color:var(--accent)}
+        .modal-body{padding:32px}
+        .form-group{margin-bottom:20px}
+        .form-group label{display:block;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:8px}
+        .form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border-radius:var(--radius);border:1px solid var(--border);background:rgba(26,23,20,0.6);color:var(--text-primary);font-family:var(--font-body);font-size:14px;outline:none;transition:border-color var(--transition);-webkit-appearance:none;appearance:none}
+        .form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a89b8c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+        .form-group input::placeholder,.form-group textarea::placeholder{color:#5a4e42}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+        .form-group textarea{resize:vertical;min-height:80px}
+        .form-group.error input,.form-group.error select,.form-group.error textarea{border-color:#ef4444}
+        .form-error-msg{font-size:12px;color:#ef4444;margin-top:6px;display:none}
+        .form-group.error .form-error-msg{display:block}
+        .modal-submit{width:100%;padding:16px;border-radius:100px;background:var(--accent);color:var(--bg-primary);font-size:14px;font-weight:600;letter-spacing:0.5px;transition:all var(--transition);margin-top:8px}
+        .modal-submit:hover{background:var(--accent-hover)}
+
+        /* PAGE MODAL — full page feel */
+        .page-modal .modal{max-width:720px}
+        .page-modal .modal-body{padding:0}
+        .page-modal .modal-header{position:sticky;top:0;background:var(--bg-secondary);z-index:2;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+        .page-content{padding:32px;line-height:1.8;color:var(--text-secondary);font-size:0.95rem}
+        .page-content h4{font-family:var(--font-heading);font-size:1.2rem;color:var(--text-primary);margin:28px 0 12px}
+        .page-content h4:first-child{margin-top:0}
+        .page-content p{margin-bottom:16px}
+        .page-content ul{margin-bottom:16px;padding-left:20px}
+        .page-content ul li{position:relative;padding-left:16px;margin-bottom:8px}
+        .page-content ul li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+        /* CAREERS */
+        .job-listing{padding:20px 0;border-bottom:1px solid var(--border-light)}
+        .job-listing:last-child{border-bottom:none}
+        .job-title{font-family:var(--font-heading);font-size:1.1rem;color:var(--text-primary);margin-bottom:4px}
+        .job-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+        .job-meta span{font-size:0.8rem;color:var(--text-secondary);display:flex;align-items:center;gap:4px}
+        .job-meta .iconify{font-size:14px;color:var(--accent)}
+        .job-apply-btn{padding:10px 24px;border-radius:100px;background:transparent;border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:600;transition:all var(--transition)}
+        .job-apply-btn:hover{background:var(--accent);color:var(--bg-primary)}
+
+        /* GIFT CARDS */
+        .gift-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+        .gift-amount{padding:16px;border-radius:var(--radius);border:1px solid var(--border);text-align:center;cursor:pointer;transition:all var(--transition);font-weight:600;color:var(--text-primary)}
+        .gift-amount:hover{border-color:var(--accent)}
+        .gift-amount.selected{border-color:var(--accent);background:rgba(200,149,108,0.15);color:var(--accent)}
+        .gift-amount small{display:block;font-size:10px;font-weight:400;color:var(--text-secondary);margin-top:4px}
+
+        /* PRESS */
+        .press-item{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border-light);align-items:center}
+        .press-item:last-child{border-bottom:none}
+        .press-logo{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--text-primary);min-width:120px}
+        .press-quote{flex:1;font-size:0.9rem;color:var(--text-secondary);font-style:italic;line-height:1.6}
+        .press-link{font-size:0.8rem;color:var(--accent);white-space:nowrap;transition:color var(--transition)}
+        .press-link:hover{color:var(--accent-hover)}
+
+        /* TOAST */
+        .toast-container{position:fixed;bottom:24px;right:24px;z-index:5000;display:flex;flex-direction:column;gap:10px}
+        .toast{display:flex;align-items:center;gap:12px;padding:16px 24px;border-radius:var(--radius);background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-primary);font-size:0.9rem;box-shadow:0 12px 40px rgba(0,0,0,0.4);animation:slideInRight 0.4s ease-out;min-width:300px;max-width:420px}
+        .toast.removing{animation:slideOutRight 0.3s ease-in forwards}
+        .toast .iconify{font-size:20px;min-width:20px}
+        .toast.success .iconify{color:var(--sage)}
+        .toast.error .iconify{color:#ef4444}
+        .toast.info .iconify{color:var(--accent)}
+
+        /* BACK TO TOP */
+        .back-to-top{position:fixed;bottom:24px;left:24px;z-index:1500;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--bg-primary);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all var(--transition);box-shadow:0 4px 20px rgba(200,149,108,0.3)}
+        .back-to-top.visible{opacity:1;pointer-events:all}
+        .back-to-top:hover{transform:translateY(-2px);background:var(--accent-hover)}
+
+        .hide{display:none!important}
+
+        /* RESPONSIVE */
+        @media(max-width:1024px){
+            .dishes-grid{grid-template-columns:repeat(2,1fr)}
+            .locations-grid{grid-template-columns:repeat(2,1fr)}
+            .testimonials-grid{grid-template-columns:repeat(2,1fr)}
+            .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none}.nav-toggle{display:flex}.mobile-menu{display:flex}
+            .hero-content{padding-top:100px;padding-bottom:60px}
+            .dishes-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+            .dish-card{aspect-ratio:3/4}
+            .experience-grid{grid-template-columns:1fr;gap:40px}
+            .experience-image{aspect-ratio:16/9}
+            .menu-header{flex-direction:column;align-items:flex-start}
+            .menu-tabs{width:100%;overflow-x:auto}
+            .locations-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+            .testimonials-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+            .events-grid{grid-template-columns:1fr;gap:40px}
+            .events-features{grid-template-columns:1fr}
+            .events-image{aspect-ratio:16/9;order:-1}
+            .contact-grid{grid-template-columns:1fr;gap:48px}
+            .newsletter-box{padding:48px 28px}
+            .newsletter-form{flex-direction:column}
+            .newsletter-form button{width:100%}
+            .footer-grid{grid-template-columns:1fr;gap:32px}
+            .footer-bottom{flex-direction:column;text-align:center}
+            .form-row{grid-template-columns:1fr}
+            .section-title{font-size:clamp(1.8rem,6vw,2.8rem)}
+            .modal{margin:16px}.modal-header,.modal-body{padding:24px}
+            .page-modal .modal-body{padding:0}
+            .page-content{padding:24px}
+            .gift-amounts{grid-template-columns:repeat(2,1fr)}
+            .press-item{flex-direction:column;align-items:flex-start}
+            .toast{min-width:260px;max-width:calc(100vw - 48px)}
+        }
+        @media(max-width:480px){
+            .hero-actions{flex-direction:column;width:100%}
+            .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%;justify-content:center}
+            .trust-items{gap:24px}
+            .location-card-actions{flex-direction:column}
+        }
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:var(--bg-primary)}
+        ::-webkit-scrollbar-thumb{background:var(--bg-secondary);border-radius:4px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+        ::selection{background:var(--accent);color:var(--bg-primary)}
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="Ember & Oak Home">
+            <span class="logo-icon"><span class="iconify" data-icon="lucide:flame" data-width="16" data-height="16"></span></span>
+            Ember & Oak
+        </a>
+        <div class="nav-links">
+            <a href="#experience">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#locations">Locations</a>
+            <a href="#events">Private Events</a>
+            <a href="#contact">Contact</a>
+            <a href="#" class="nav-cta" id="navReserveBtn">Reserve a Table</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+    <a href="#experience" class="mobile-nav-link">Our Story</a>
+    <a href="#menu" class="mobile-nav-link">Menu</a>
+    <a href="#locations" class="mobile-nav-link">Locations</a>
+    <a href="#events" class="mobile-nav-link">Private Events</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <a href="#" class="btn-primary mobile-reserve-btn" style="margin-top:16px;">Reserve a Table</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <img src="https://picsum.photos/seed/ember-restaurant-hero/1920/1080.jpg" alt="Ember & Oak restaurant interior with warm lighting" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <span class="hero-label">Est. 2015</span>
+        <h1>Where fire meets <em>flavor</em></h1>
+        <p class="hero-desc">Wood-fired seasonal cuisine crafted with intention. Three locations, one unwavering commitment to honest food and genuine hospitality.</p>
+        <div class="hero-actions">
+            <a href="#" class="btn-primary" id="heroReserveBtn">Reserve Your Table <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span></a>
+            <a href="#menu" class="btn-secondary">Explore the Menu</a>
+        </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar" aria-label="Awards and recognition">
+    <div class="container">
+        <div class="trust-items">
+            <div class="trust-item reveal"><span class="iconify" data-icon="lucide:award"></span>James Beard Semi-Finalist 2024</div>
+            <div class="trust-item reveal reveal-delay-1"><span class="iconify" data-icon="lucide:star"></span>Wine Spectator Award of Excellence</div>
+            <div class="trust-item reveal reveal-delay-2"><span class="iconify" data-icon="lucide:utensils"></span>NYT Critic's Pick — "Exceptional"</div>
+            <div class="trust-item reveal reveal-delay-3"><span class="iconify" data-icon="lucide:heart"></span>4.8★ — 2,400+ Reviews</div>
+        </div>
+    </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section class="dishes" id="dishes">
+    <div class="container">
+        <div class="dishes-header reveal">
+            <span class="section-label">Signature Plates</span>
+            <h2 class="section-title">Born from flame, built by hand</h2>
+            <p class="section-subtitle">Every dish tells a story of fire, season, and craft. These are the plates that define us.</p>
+        </div>
+        <div class="dishes-grid">
+            <div class="dish-card reveal">
+                <img src="https://picsum.photos/seed/ember-steak-dish/600/750.jpg" alt="Dry-aged ribeye with herb butter" loading="lazy">
+                <div class="dish-card-price">$58</div>
+                <div class="dish-card-overlay">
+                    <span class="dish-card-tag">Signature</span>
+                    <h3 class="dish-card-name">45-Day Dry-Aged Ribeye</h3>
+                    <p class="dish-card-desc">Open-flame seared, served with roasted bone marrow butter, charred shallots, and smoked sea salt.</p>
+                </div>
+            </div>
+            <div class="dish-card reveal reveal-delay-1">
+                <img src="https://picsum.photos/seed/ember-seafood-platter/600/750.jpg" alt="Wood-roasted whole branzino" loading="lazy">
+                <div class="dish-card-price">$42</div>
+                <div class="dish-card-overlay">
+                    <span class="dish-card-tag">Chef's Favorite</span>
+                    <h3 class="dish-card-name">Wood-Roasted Branzino</h3>
+                    <p class="dish-card-desc">Whole fish over oak coals with lemon confit, caper salsa verde, and grilled sourdough.</p>
+                </div>
+            </div>
+            <div class="dish-card reveal reveal-delay-2">
+                <img src="https://picsum.photos/seed/ember-dessert-chocolate/600/750.jpg" alt="Smoked chocolate fondant" loading="lazy">
+                <div class="dish-card-price">$18</div>
+                <div class="dish-card-overlay">
+                    <span class="dish-card-tag">Indulgence</span>
+                    <h3 class="dish-card-name">Smoked Chocolate Fondant</h3>
+                    <p class="dish-card-desc">Applewood-smoked dark chocolate with malted vanilla ice cream and salted caramel.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience cream-bg" id="experience">
+    <div class="container">
+        <div class="experience-grid">
+            <div class="experience-image reveal">
+                <img src="https://picsum.photos/seed/ember-kitchen-fire/800/1000.jpg" alt="Chef working over open wood fire" loading="lazy">
+                <div class="experience-image-badge">
+                    <div class="number">9</div>
+                    <div class="label">Years of Fire</div>
+                </div>
+            </div>
+            <div class="experience-content">
+                <div class="reveal">
+                    <span class="section-label">Our Story</span>
+                    <h2 class="section-title">We cook with fire. Not because it's trendy — because it's true.</h2>
+                </div>
+                <p class="section-subtitle reveal reveal-delay-1">Ember & Oak was born from a simple belief: the best food doesn't need to be complicated — it needs to be honest. Our open-hearth kitchens use locally sourced, seasonal ingredients transformed by wood, flame, and time.</p>
+                <div class="experience-features reveal reveal-delay-2">
+                    <div class="experience-feature">
+                        <div class="icon-wrap"><span class="iconify" data-icon="lucide:flame"></span></div>
+                        <div><h4>Open-Hearth Cooking</h4><p>Every protein and vegetable touches flame. No gas lines, no shortcuts.</p></div>
+                    </div>
+                    <div class="experience-feature">
+                        <div class="icon-wrap"><span class="iconify" data-icon="lucide:leaf"></span></div>
+                        <div><h4>Seasonally Driven</h4><p>Our menu changes with the land. We partner with 14 local farms within 50 miles.</p></div>
+                    </div>
+                    <div class="experience-feature">
+                        <div class="icon-wrap"><span class="iconify" data-icon="lucide:wine"></span></div>
+                        <div><h4>Curated Wine Program</h4><p>400+ labels with a focus on small-production, family-owned vineyards.</p></div>
+                    </div>
+                </div>
+                <a href="#menu" class="btn-primary reveal reveal-delay-3" style="background:var(--text-dark);">See the Full Menu <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section cream-bg" id="menu">
+    <div class="container">
+        <div class="menu-header reveal">
+            <div>
+                <span class="section-label">The Menu</span>
+                <h2 class="section-title">Seasonal plates, timeless craft</h2>
+            </div>
+            <div class="menu-tabs" role="tablist">
+                <button class="menu-tab active" role="tab" data-category="starters" aria-selected="true">Starters</button>
+                <button class="menu-tab" role="tab" data-category="mains" aria-selected="false">Mains</button>
+                <button class="menu-tab" role="tab" data-category="sides" aria-selected="false">Sides</button>
+                <button class="menu-tab" role="tab" data-category="desserts" aria-selected="false">Desserts</button>
+            </div>
+        </div>
+        <div class="menu-grid reveal reveal-delay-1">
+            <div class="menu-category active" id="cat-starters" role="tabpanel">
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Charred Octopus <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Wood-roasted tentacles, smoked paprika hummus, pickled red onion, herb oil</div></div><div class="menu-item-price">$22</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Burrata & Heirloom Tomato <span class="badge badge-v">V</span></div><div class="menu-item-desc">Creamy burrata, fire-roasted tomatoes, basil oil, aged balsamic, sourdough crisp</div></div><div class="menu-item-price">$19</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Oak-Smoked Duck Liver Mousse <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Silky mousse with fig compote, toasted brioche, fleur de sel</div></div><div class="menu-item-price">$18</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Roasted Bone Marrow <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Split bone, herb gremolata, grilled sourdough, flaky sea salt</div></div><div class="menu-item-price">$20</div></div>
+            </div>
+            <div class="menu-category" id="cat-mains" role="tabpanel">
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">45-Day Dry-Aged Ribeye <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">14oz open-flame seared, bone marrow butter, charred shallots, smoked sea salt</div></div><div class="menu-item-price">$58</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Wood-Roasted Branzino <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Whole fish over oak coals, lemon confit, caper salsa verde, grilled sourdough</div></div><div class="menu-item-price">$42</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Herb-Crusted Rack of Lamb <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Dijon-herb crust, roasted root vegetables, red wine jus, mint gremolata</div></div><div class="menu-item-price">$52</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Smoked Mushroom Risotto <span class="badge badge-vg">VG</span></div><div class="menu-item-desc">Arborio rice, wild mushroom medley, truffle oil, parmesan crisp, micro herbs</div></div><div class="menu-item-price">$28</div></div>
+            </div>
+            <div class="menu-category" id="cat-sides" role="tabpanel">
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Charred Broccolini <span class="badge badge-v">V</span></div><div class="menu-item-desc">Blistered over flame, chili flakes, garlic, lemon zest</div></div><div class="menu-item-price">$14</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Truffle Parmesan Fries</div><div class="menu-item-desc">Crispy hand-cut fries, truffle aioli, shaved parm, fresh herbs</div></div><div class="menu-item-price">$15</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Smoked Potato Gratin <span class="badge badge-v">V</span></div><div class="menu-item-desc">Thinly sliced potatoes, cream, gruyère, smoked over applewood</div></div><div class="menu-item-price">$16</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Grilled Seasonal Vegetables <span class="badge badge-vg">VG</span></div><div class="menu-item-desc">Market-fresh selection, herb oil, finishing salt</div></div><div class="menu-item-price">$14</div></div>
+            </div>
+            <div class="menu-category" id="cat-desserts" role="tabpanel">
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Smoked Chocolate Fondant</div><div class="menu-item-desc">Applewood-smoked dark chocolate, molten center, malted vanilla ice cream, salted caramel</div></div><div class="menu-item-price">$18</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Burnt Basque Cheesecake <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Caramelized top, creamy center, seasonal berry compote</div></div><div class="menu-item-price">$16</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Wood-Fired Peach Galette <span class="badge badge-v">V</span></div><div class="menu-item-desc">Flaky pastry, fire-roasted peaches, vanilla bean crème fraîche</div></div><div class="menu-item-price">$15</div></div>
+                <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Artisan Cheese Selection <span class="badge badge-gf">GF</span></div><div class="menu-item-desc">Curated board of local and imported cheeses, honeycomb, dried fruits, crostini</div></div><div class="menu-item-price">$24</div></div>
+            </div>
+        </div>
+        <div class="menu-cta-wrap reveal">
+            <a href="#" class="btn-primary menu-reserve-trigger" style="background:var(--text-dark);">Reserve to Experience It <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span></a>
+            <p style="font-size:13px;color:#9a8d80;margin-top:16px;">Menu varies by season and location. <span class="badge badge-gf" style="font-size:8px;">GF</span> Gluten-Free &nbsp;<span class="badge badge-v" style="font-size:8px;">V</span> Vegetarian &nbsp;<span class="badge badge-vg" style="font-size:8px;">VG</span> Vegan</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+    <div class="container">
+        <div class="locations-header reveal">
+            <span class="section-label">Find Us</span>
+            <h2 class="section-title">Three kitchens, one flame</h2>
+            <p class="section-subtitle">Each location has its own character, but the same unwavering standard.</p>
+        </div>
+        <div class="locations-grid">
+            <div class="location-card reveal">
+                <div class="location-card-img"><img src="https://picsum.photos/seed/ember-downtown-location/600/440.jpg" alt="Ember & Oak Downtown interior" loading="lazy"></div>
+                <div class="location-card-body">
+                    <h3 class="location-card-name">Downtown</h3>
+                    <div class="location-card-neighborhood">Financial District</div>
+                    <div class="location-card-details">
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:map-pin"></span><span>142 Broad Street, New York, NY 10004</span></div>
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:clock"></span><span>Mon–Thu 5pm–11pm<br>Fri–Sat 5pm–12am<br>Sun 10am–3pm, 5pm–10pm</span></div>
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:phone"></span><a href="tel:+12125550142">(212) 555-0142</a></div>
+                    </div>
+                    <div class="location-card-actions">
+                        <a href="#" class="btn-primary location-reserve-btn" data-location="Downtown">Reserve</a>
+                        <a href="https://maps.google.com/?q=142+Broad+Street+NY+10004" target="_blank" rel="noopener" class="btn-secondary-dark"><span class="iconify" data-icon="lucide:navigation" data-width="14"></span>Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="location-card reveal reveal-delay-1">
+                <div class="location-card-img"><img src="https://picsum.photos/seed/ember-midtown-restaurant/600/440.jpg" alt="Ember & Oak Midtown interior" loading="lazy"></div>
+                <div class="location-card-body">
+                    <h3 class="location-card-name">Midtown</h3>
+                    <div class="location-card-neighborhood">Theater District</div>
+                    <div class="location-card-details">
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:map-pin"></span><span>308 West 46th Street, New York, NY 10036</span></div>
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:clock"></span><span>Mon–Thu 5pm–11pm<br>Fri–Sat 5pm–12am<br>Sun 5pm–10pm</span></div>
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:phone"></span><a href="tel:+12125550308">(212) 555-0308</a></div>
+                    </div>
+                    <div class="location-card-actions">
+                        <a href="#" class="btn-primary location-reserve-btn" data-location="Midtown">Reserve</a>
+                        <a href="https://maps.google.com/?q=308+West+46th+Street+NY+10036" target="_blank" rel="noopener" class="btn-secondary-dark"><span class="iconify" data-icon="lucide:navigation" data-width="14"></span>Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="location-card reveal reveal-delay-2">
+                <div class="location-card-img"><img src="https://picsum.photos/seed/ember-waterfront-dining/600/440.jpg" alt="Ember & Oak Waterfront interior" loading="lazy"></div>
+                <div class="location-card-body">
+                    <h3 class="location-card-name">Waterfront</h3>
+                    <div class="location-card-neighborhood">Brooklyn Heights</div>
+                    <div class="location-card-details">
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:map-pin"></span><span>45 Pier 6 Promenade, Brooklyn, NY 11201</span></div>
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:clock"></span><span>Mon–Thu 5pm–10:30pm<br>Fri–Sat 5pm–11:30pm<br>Sat–Sun 10am–3pm (Brunch)</span></div>
+                        <div class="location-detail"><span class="iconify" data-icon="lucide:phone"></span><a href="tel:+17185550456">(718) 555-0456</a></div>
+                    </div>
+                    <div class="location-card-actions">
+                        <a href="#" class="btn-primary location-reserve-btn" data-location="Waterfront">Reserve</a>
+                        <a href="https://maps.google.com/?q=45+Pier+6+Promenade+Brooklyn+11201" target="_blank" rel="noopener" class="btn-secondary-dark"><span class="iconify" data-icon="lucide:navigation" data-width="14"></span>Directions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials cream-bg" id="testimonials">
+    <div class="container">
+        <div class="testimonials-header reveal">
+            <span class="section-label">What Guests Say</span>
+            <h2 class="section-title">Words that warm us</h2>
+            <p class="section-subtitle">Over 2,400 five-star reviews across our three locations.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars"><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span></div>
+                <p class="testimonial-text">"The ribeye alone is worth the trip. But the whole experience — the warm lighting, the knowledgeable staff, the wine pairings — makes Ember & Oak our go-to for every special occasion."</p>
+                <div class="testimonial-author"><img src="https://picsum.photos/seed/reviewer-sarah/88/88.jpg" alt="Sarah M." class="testimonial-avatar" loading="lazy"><div><div class="testimonial-name">Sarah M.</div><div class="testimonial-source">Google Reviews — Downtown</div></div></div>
+            </div>
+            <div class="testimonial-card reveal reveal-delay-1">
+                <div class="testimonial-stars"><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span></div>
+                <p class="testimonial-text">"As a chef myself, I'm rarely impressed. Ember & Oak changed that. The wood-fire technique isn't gimmickry — it's mastery. Every dish had depth I didn't expect."</p>
+                <div class="testimonial-author"><img src="https://picsum.photos/seed/reviewer-david/88/88.jpg" alt="David K." class="testimonial-avatar" loading="lazy"><div><div class="testimonial-name">David K.</div><div class="testimonial-source">Yelp — Midtown</div></div></div>
+            </div>
+            <div class="testimonial-card reveal reveal-delay-2">
+                <div class="testimonial-stars"><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span></div>
+                <p class="testimonial-text">"We hosted our company dinner for 40 at the Waterfront location. Impeccable service, incredible food, and the private dining room with harbor views was absolutely stunning."</p>
+                <div class="testimonial-author"><img src="https://picsum.photos/seed/reviewer-jessica/88/88.jpg" alt="Jessica R." class="testimonial-avatar" loading="lazy"><div><div class="testimonial-name">Jessica R.</div><div class="testimonial-source">Google Reviews — Waterfront</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRIVATE EVENTS -->
+<section class="events" id="events">
+    <div class="container">
+        <div class="events-grid">
+            <div class="events-content">
+                <div class="reveal"><span class="section-label">Private Events</span><h2 class="section-title">Make it unforgettable</h2></div>
+                <p class="section-subtitle reveal reveal-delay-1">From intimate dinners to corporate galas, our private dining spaces are designed to elevate every gathering. Custom menus, dedicated service, and an atmosphere that leaves a lasting impression.</p>
+                <div class="events-features reveal reveal-delay-2">
+                    <div class="event-feature"><span class="iconify" data-icon="lucide:check-circle"></span>Custom tasting menus</div>
+                    <div class="event-feature"><span class="iconify" data-icon="lucide:check-circle"></span>Dedicated event coordinator</div>
+                    <div class="event-feature"><span class="iconify" data-icon="lucide:check-circle"></span>Paired wine & cocktail programs</div>
+                    <div class="event-feature"><span class="iconify" data-icon="lucide:check-circle"></span>AV equipment available</div>
+                    <div class="event-feature"><span class="iconify" data-icon="lucide:check-circle"></span>Groups of 10–120 guests</div>
+                    <div class="event-feature"><span class="iconify" data-icon="lucide:check-circle"></span>Dietary accommodations</div>
+                </div>
+                <a href="#contact" class="btn-primary reveal reveal-delay-3">Inquire About Private Dining <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span></a>
+            </div>
+            <div class="events-image reveal reveal-delay-2"><img src="https://picsum.photos/seed/ember-private-dining-room/800/600.jpg" alt="Private dining room setup at Ember & Oak" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+    <div class="container">
+        <div class="newsletter-box reveal">
+            <h2>Stay close to the fire</h2>
+            <p>Join our list for seasonal menu previews, exclusive events, and a birthday gift on us.</p>
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+                <input type="email" placeholder="Your email address" required aria-label="Email address" id="newsletterEmail">
+                <button type="submit">Subscribe</button>
+            </form>
+            <div class="newsletter-success" id="newsletterSuccess" style="display:none;color:var(--sage);font-weight:500;margin-top:16px;font-size:14px;position:relative;">
+                <span class="iconify" data-icon="lucide:check-circle" style="font-size:20px;vertical-align:middle;margin-right:6px;"></span>
+                Welcome to the table. Check your inbox for a confirmation.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact cream-bg" id="contact">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="reveal">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">We'd love to hear from you</h2>
+                <div class="contact-info-items">
+                    <div class="contact-info-item"><div class="icon-wrap"><span class="iconify" data-icon="lucide:mail"></span></div><div><h4>Email</h4><a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></div></div>
+                    <div class="contact-info-item"><div class="icon-wrap"><span class="iconify" data-icon="lucide:phone"></span></div><div><h4>General Inquiries</h4><a href="tel:+12125550100">(212) 555-0100</a></div></div>
+                    <div class="contact-info-item"><div class="icon-wrap"><span class="iconify" data-icon="lucide:calendar"></span></div><div><h4>Private Events</h4><a href="mailto:events@emberandoak.com">events@emberandoak.com</a></div></div>
+                    <div class="contact-info-item"><div class="icon-wrap"><span class="iconify" data-icon="lucide:briefcase"></span></div><div><h4>Careers</h4><a href="#" id="careersContactLink">View open positions</a></div></div>
+                </div>
+            </div>
+            <div class="contact-form-wrap reveal reveal-delay-1" id="contactFormWrap">
+                <div id="contactFormFields">
+                    <div class="form-group"><label for="contactName">Full Name</label><input type="text" id="contactName" placeholder="John Doe" required><div class="form-error-msg">Please enter your name</div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="contactEmail">Email</label><input type="email" id="contactEmail" placeholder="john@email.com" required><div class="form-error-msg">Please enter a valid email</div></div>
+                        <div class="form-group"><label for="contactPhone">Phone</label><input type="tel" id="contactPhone" placeholder="(555) 000-0000"><div class="form-error-msg"></div></div>
+                    </div>
+                    <div class="form-group"><label for="contactSubject">Subject</label><select id="contactSubject" required><option value="" disabled selected>Select a topic</option><option value="general">General Inquiry</option><option value="private-event">Private Event</option><option value="catering">Catering</option><option value="feedback">Feedback</option><option value="careers">Careers</option><option value="press">Press & Media</option></select><div class="form-error-msg">Please select a topic</div></div>
+                    <div class="form-group"><label for="contactMessage">Message</label><textarea id="contactMessage" placeholder="Tell us how we can help..." rows="4" required></textarea><div class="form-error-msg">Please enter a message</div></div>
+                    <button type="button" class="contact-submit" id="contactSubmitBtn">Send Message</button>
+                </div>
+                <div id="contactSuccess" style="display:none;text-align:center;padding:32px;">
+                    <span class="iconify" data-icon="lucide:check-circle" style="font-size:48px;color:var(--sage);"></span>
+                    <h4 style="font-size:1.2rem;color:var(--text-dark);margin:16px 0 8px;">Message Sent</h4>
+                    <p style="color:#6b5e52;font-size:0.9rem;">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                    <button type="button" class="btn-primary" style="background:var(--text-dark);margin-top:20px;" id="contactResetBtn">Send Another Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#hero" class="nav-logo" aria-label="Ember & Oak Home">
+                    <span class="logo-icon"><span class="iconify" data-icon="lucide:flame" data-width="16" data-height="16"></span></span>
+                    Ember & Oak
+                </a>
+                <p>Modern American wood-fired cuisine across three New York locations. Honest food, genuine hospitality.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><span class="iconify" data-icon="lucide:instagram"></span></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><span class="iconify" data-icon="lucide:facebook"></span></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X"><span class="iconify" data-icon="lucide:twitter"></span></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="iconify" data-icon="lucide:linkedin"></span></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="#experience">Our Story</a>
+                <a href="#menu">Menu</a>
+                <a href="#locations">Locations</a>
+                <a href="#events">Private Events</a>
+                <a href="#" class="footer-page-link" data-page="gift-cards">Gift Cards</a>
+            </div>
+            <div class="footer-col">
+                <h4>Locations</h4>
+                <a href="tel:+12125550142">Downtown — (212) 555-0142</a>
+                <a href="tel:+12125550308">Midtown — (212) 555-0308</a>
+                <a href="tel:+17185550456">Waterfront — (718) 555-0456</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#" class="footer-page-link" data-page="careers">Careers</a>
+                <a href="#" class="footer-page-link" data-page="press">Press</a>
+                <a href="#" class="footer-page-link" data-page="sustainability">Sustainability</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ember & Oak Restaurant Group. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#" class="footer-page-link" data-page="privacy">Privacy Policy</a>
+                <a href="#" class="footer-page-link" data-page="terms">Terms of Service</a>
+                <a href="#" class="footer-page-link" data-page="accessibility">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== RESERVATION MODAL ===== -->
+<div class="modal-overlay" id="reservationModal" role="dialog" aria-modal="true" aria-label="Make a reservation">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Reserve Your Table</h3>
+            <button class="modal-close" data-close="reservationModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <form id="reservationForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group"><label for="resDate">Date</label><input type="date" id="resDate" required><div class="form-error-msg">Please select a date</div></div>
+                    <div class="form-group"><label for="resTime">Time</label><select id="resTime" required><option value="" disabled selected>Select</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option></select><div class="form-error-msg">Please select a time</div></div>
+                    <div class="form-group"><label for="resParty">Party Size</label><select id="resParty" required><option value="" disabled selected>Guests</option><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option><option>7+ Guests</option></select><div class="form-error-msg">Please select party size</div></div>
+                </div>
+                <div class="form-group"><label for="resLocation">Location</label><select id="resLocation" required><option value="" disabled selected>Choose a location</option><option value="Downtown">Downtown — Financial District</option><option value="Midtown">Midtown — Theater District</option><option value="Waterfront">Waterfront — Brooklyn Heights</option></select><div class="form-error-msg">Please choose a location</div></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="resName">Name</label><input type="text" id="resName" placeholder="Full name" required><div class="form-error-msg">Please enter your name</div></div>
+                    <div class="form-group"><label for="resEmail">Email</label><input type="email" id="resEmail" placeholder="you@email.com" required><div class="form-error-msg">Please enter a valid email</div></div>
+                </div>
+                <div class="form-group"><label for="resPhone">Phone Number</label><input type="tel" id="resPhone" placeholder="(555) 000-0000" required><div class="form-error-msg">Please enter your phone number</div></div>
+                <div class="form-group"><label for="resNotes">Special Requests</label><textarea id="resNotes" placeholder="Allergies, celebrations, seating preferences..." rows="3"></textarea></div>
+                <button type="submit" class="modal-submit">Confirm Reservation</button>
+            </form>
+            <div id="reservationSuccess" style="display:none;text-align:center;padding:32px;">
+                <span class="iconify" data-icon="lucide:check-circle" style="font-size:56px;color:var(--sage);"></span>
+                <h3 style="font-size:1.5rem;margin:20px 0 12px;">You're on the list</h3>
+                <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:8px;">A confirmation has been sent to your email.</p>
+                <p id="resConfirmDetails" style="color:var(--accent);font-size:0.9rem;margin-bottom:28px;"></p>
+                <button type="button" class="btn-primary" data-close="reservationModal" style="margin-top:8px;">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== GIFT CARDS MODAL ===== -->
+<div class="modal-overlay page-modal" id="giftCardsModal" role="dialog" aria-modal="true" aria-label="Gift Cards">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Gift Cards</h3>
+            <button class="modal-close" data-close="giftCardsModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>Give the gift of fire</h4>
+                <p>Ember & Oak gift cards are the perfect way to share an unforgettable dining experience. Available in any amount, redeemable at all three locations, and never expire.</p>
+                <p style="margin-bottom:20px;color:var(--accent);font-weight:500;font-size:0.85rem;">Select an amount below to proceed.</p>
+                <div class="gift-amounts" id="giftAmounts">
+                    <div class="gift-amount" data-amount="50">$50<small>Appetizer for two</small></div>
+                    <div class="gift-amount" data-amount="100">$100<small>Dinner for one</small></div>
+                    <div class="gift-amount selected" data-amount="200">$200<small>Dinner for two</small></div>
+                    <div class="gift-amount" data-amount="500">$500<small>Group experience</small></div>
+                </div>
+                <form id="giftCardForm" novalidate>
+                    <div class="form-group"><label for="giftRecipientName">Recipient Name</label><input type="text" id="giftRecipientName" placeholder="Jane Doe" required><div class="form-error-msg">Please enter recipient name</div></div>
+                    <div class="form-group"><label for="giftRecipientEmail">Recipient Email</label><input type="email" id="giftRecipientEmail" placeholder="jane@email.com" required><div class="form-error-msg">Please enter a valid email</div></div>
+                    <div class="form-group"><label for="giftSenderName">Your Name</label><input type="text" id="giftSenderName" placeholder="John Doe" required><div class="form-error-msg">Please enter your name</div></div>
+                    <div class="form-group"><label for="giftMessage">Personal Message (Optional)</label><textarea id="giftMessage" placeholder="Happy Birthday! Enjoy a night at Ember & Oak..." rows="3"></textarea></div>
+                    <button type="submit" class="modal-submit">Purchase Gift Card — $<span id="giftTotalDisplay">200</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CAREERS MODAL ===== -->
+<div class="modal-overlay page-modal" id="careersModal" role="dialog" aria-modal="true" aria-label="Careers">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Careers at Ember & Oak</h3>
+            <button class="modal-close" data-close="careersModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>Join the family</h4>
+                <p>We're always looking for passionate people who care about food, hospitality, and creating memorable experiences. We offer competitive pay, health benefits, career growth, and a team that feels like family.</p>
+
+                <div class="job-listing">
+                    <div class="job-title">Sous Chef — Downtown</div>
+                    <div class="job-meta">
+                        <span><span class="iconify" data-icon="lucide:map-pin"></span>Downtown</span>
+                        <span><span class="iconify" data-icon="lucide:clock"></span>Full-time</span>
+                        <span><span class="iconify" data-icon="lucide:dollar-sign"></span>$72,000–$85,000</span>
+                    </div>
+                    <button class="job-apply-btn" data-job="Sous Chef — Downtown">Apply Now</button>
+                </div>
+                <div class="job-listing">
+                    <div class="job-title">Lead Line Cook — Midtown</div>
+                    <div class="job-meta">
+                        <span><span class="iconify" data-icon="lucide:map-pin"></span>Midtown</span>
+                        <span><span class="iconify" data-icon="lucide:clock"></span>Full-time</span>
+                        <span><span class="iconify" data-icon="lucide:dollar-sign"></span>$55,000–$65,000</span>
+                    </div>
+                    <button class="job-apply-btn" data-job="Lead Line Cook — Midtown">Apply Now</button>
+                </div>
+                <div class="job-listing">
+                    <div class="job-title">Sommelier — Waterfront</div>
+                    <div class="job-meta">
+                        <span><span class="iconify" data-icon="lucide:map-pin"></span>Waterfront</span>
+                        <span><span class="iconify" data-icon="lucide:clock"></span>Full-time</span>
+                        <span><span class="iconify" data-icon="lucide:dollar-sign"></span>$68,000–$80,000</span>
+                    </div>
+                    <button class="job-apply-btn" data-job="Sommelier — Waterfront">Apply Now</button>
+                </div>
+                <div class="job-listing">
+                    <div class="job-title">Server — All Locations</div>
+                    <div class="job-meta">
+                        <span><span class="iconify" data-icon="lucide:map-pin"></span>All Locations</span>
+                        <span><span class="iconify" data-icon="lucide:clock"></span>Full-time / Part-time</span>
+                        <span><span class="iconify" data-icon="lucide:dollar-sign"></span>$18/hr + tips</span>
+                    </div>
+                    <button class="job-apply-btn" data-job="Server — All Locations">Apply Now</button>
+                </div>
+                <div class="job-listing">
+                    <div class="job-title">Bartender — Downtown & Midtown</div>
+                    <div class="job-meta">
+                        <span><span class="iconify" data-icon="lucide:map-pin"></span>Downtown / Midtown</span>
+                        <span><span class="iconify" data-icon="lucide:clock"></span>Full-time / Part-time</span>
+                        <span><span class="iconify" data-icon="lucide:dollar-sign"></span>$20/hr + tips</span>
+                    </div>
+                    <button class="job-apply-btn" data-job="Bartender — Downtown & Midtown">Apply Now</button>
+                </div>
+                <div class="job-listing">
+                    <div class="job-title">Pastry Chef — Waterfront</div>
+                    <div class="job-meta">
+                        <span><span class="iconify" data-icon="lucide:map-pin"></span>Waterfront</span>
+                        <span><span class="iconify" data-icon="lucide:clock"></span>Full-time</span>
+                        <span><span class="iconify" data-icon="lucide:dollar-sign"></span>$65,000–$78,000</span>
+                    </div>
+                    <button class="job-apply-btn" data-job="Pastry Chef — Waterfront">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== JOB APPLICATION MODAL ===== -->
+<div class="modal-overlay" id="jobApplyModal" role="dialog" aria-modal="true" aria-label="Job Application">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="jobApplyTitle">Apply</h3>
+            <button class="modal-close" data-close="jobApplyModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <form id="jobApplyForm" novalidate>
+                <div class="form-group"><label for="jobName">Full Name</label><input type="text" id="jobName" placeholder="Your full name" required><div class="form-error-msg">Please enter your name</div></div>
+                <div class="form-row" style="grid-template-columns:1fr 1fr;">
+                    <div class="form-group"><label for="jobEmail">Email</label><input type="email" id="jobEmail" placeholder="you@email.com" required><div class="form-error-msg">Please enter a valid email</div></div>
+                    <div class="form-group"><label for="jobPhone">Phone</label><input type="tel" id="jobPhone" placeholder="(555) 000-0000" required><div class="form-error-msg">Please enter your phone</div></div>
+                </div>
+                <div class="form-group"><label for="jobResume">Resume / LinkedIn URL</label><input type="url" id="jobResume" placeholder="https://linkedin.com/in/yourname" required><div class="form-error-msg">Please enter a URL</div></div>
+                <div class="form-group"><label for="jobCoverNote">Brief Note</label><textarea id="jobCoverNote" placeholder="Why Ember & Oak? Tell us in a few sentences..." rows="3" required></textarea><div class="form-error-msg">Please add a brief note</div></div>
+                <button type="submit" class="modal-submit">Submit Application</button>
+            </form>
+            <div id="jobApplySuccess" style="display:none;text-align:center;padding:32px;">
+                <span class="iconify" data-icon="lucide:check-circle" style="font-size:48px;color:var(--sage);"></span>
+                <h3 style="font-size:1.3rem;margin:20px 0 12px;">Application Received</h3>
+                <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:28px;">Our team will review your application and reach out within 5 business days.</p>
+                <button type="button" class="btn-primary" data-close="jobApplyModal">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PRESS MODAL ===== -->
+<div class="modal-overlay page-modal" id="pressModal" role="dialog" aria-modal="true" aria-label="Press">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Press & Media</h3>
+            <button class="modal-close" data-close="pressModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>In the press</h4>
+                <p>Ember & Oak has been recognized by leading food publications and critics nationwide. For press inquiries, please contact <a href="mailto:press@emberandoak.com" style="color:var(--accent);">press@emberandoak.com</a>.</p>
+
+                <div class="press-item">
+                    <div class="press-logo">The New York Times</div>
+                    <div class="press-quote">"A masterclass in restraint and fire. The ribeye alone justifies the trip downtown."</div>
+                    <a href="#" class="press-link" onclick="event.preventDefault();showToast('Full article available in NYT archive','info')">Read →</a>
+                </div>
+                <div class="press-item">
+                    <div class="press-logo">Bon Appétit</div>
+                    <div class="press-quote">"One of America's most compelling arguments for cooking over live fire."</div>
+                    <a href="#" class="press-link" onclick="event.preventDefault();showToast('Full article available on BonAppétit.com','info')">Read →</a>
+                </div>
+                <div class="press-item">
+                    <div class="press-logo">Eater NY</div>
+                    <div class="press-quote">"The Waterfront location's private dining room with harbor views is the city's best-kept secret."</div>
+                    <a href="#" class="press-link" onclick="event.preventDefault();showToast('Full article available on Eater.com','info')">Read →</a>
+                </div>
+                <div class="press-item">
+                    <div class="press-logo">Food & Wine</div>
+                    <div class="press-quote">"Their wine program, curated by sommelier Maria Santos, is among the most thoughtful in the city."</div>
+                    <a href="#" class="press-link" onclick="event.preventDefault();showToast('Full article available on FoodAndWine.com','info')">Read →</a>
+                </div>
+                <div class="press-item">
+                    <div class="press-logo">James Beard Foundation</div>
+                    <div class="press-quote">"Semi-Finalist, Best Chef: Northeast 2024. A restaurant that honors its ingredients absolutely."</div>
+                    <a href="#" class="press-link" onclick="event.preventDefault();showToast('Details on JamesBeard.org','info')">View →</a>
+                </div>
+
+                <h4>Press Kit Downloads</h4>
+                <p>High-resolution images, brand guidelines, and bios available for download:</p>
+                <ul>
+                    <li><a href="#" style="color:var(--accent);" onclick="event.preventDefault();showToast('Brand guidelines PDF downloaded (mock)','info')">Brand Guidelines (PDF, 4.2 MB)</a></li>
+                    <li><a href="#" style="color:var(--accent);" onclick="event.preventDefault();showToast('Press photos ZIP downloaded (mock)','info')">Press Photos (ZIP, 28 MB)</a></li>
+                    <li><a href="#" style="color:var(--accent);" onclick="event.preventDefault();showToast('Chef bio PDF downloaded (mock)','info')">Chef Biography (PDF, 1.1 MB)</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SUSTAINABILITY MODAL ===== -->
+<div class="modal-overlay page-modal" id="sustainabilityModal" role="dialog" aria-modal="true" aria-label="Sustainability">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Sustainability</h3>
+            <button class="modal-close" data-close="sustainabilityModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>Our commitment to the land</h4>
+                <p>Great food starts with great stewardship. At Ember & Oak, sustainability isn't a buzzword — it's woven into every decision we make, from sourcing to waste to community.</p>
+
+                <h4>Local Sourcing</h4>
+                <p>We partner with 14 farms within a 50-mile radius, including Sundog Farm (Hudson Valley), Knoll Krest Farm (Red Hook), and Atlantic Halibut (Montauk). Over 80% of our ingredients are sourced from the Northeast.</p>
+
+                <h4>Zero-Waste Kitchen</h4>
+                <p>Our kitchens operate on a root-to-leaf, nose-to-tail philosophy. Vegetable trimmings become stocks. Fish bones become fumet. We compost all organic waste through our partnership with GrowNYC, diverting over 12 tons from landfill annually.</p>
+
+                <h4>Sustainable Seafood</h4>
+                <p>We exclusively serve seafood rated "Best Choice" or "Good Alternative" by the Monterey Bay Aquarium Seafood Watch program. We never serve endangered or overfished species.</p>
+
+                <h4>Energy & Materials</h4>
+                <ul>
+                    <li>Our wood is sustainably harvested oak and applewood from certified forestry operations</li>
+                    <li>100% compostable takeout packaging (no single-use plastics)</li>
+                    <li>LED lighting throughout all locations, reducing energy use by 40%</li>
+                    <li>Low-flow water fixtures saving an estimated 200,000 gallons annually</li>
+                </ul>
+
+                <h4>Community</h4>
+                <p>We donate 2% of annual revenue to local food security organizations including City Harvest and Food Bank For New York City. Our staff volunteer program contributes over 500 hours annually.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PRIVACY MODAL ===== -->
+<div class="modal-overlay page-modal" id="privacyModal" role="dialog" aria-modal="true" aria-label="Privacy Policy">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Privacy Policy</h3>
+            <button class="modal-close" data-close="privacyModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>Privacy Policy — Ember & Oak Restaurant Group</h4>
+                <p><strong>Last updated:</strong> January 1, 2024</p>
+
+                <h4>Information We Collect</h4>
+                <p>When you make a reservation, sign up for our newsletter, or contact us, we may collect: name, email address, phone number, dietary preferences, and special requests. We do not collect payment information through this website.</p>
+
+                <h4>How We Use Your Information</h4>
+                <ul>
+                    <li>To process and confirm reservations</li>
+                    <li>To send reservation confirmations and reminders</li>
+                    <li>To send marketing emails (only with your explicit consent)</li>
+                    <li>To respond to inquiries and provide customer support</li>
+                    <li>To improve our website and dining experience</li>
+                </ul>
+
+                <h4>Data Sharing</h4>
+                <p>We do not sell, rent, or share your personal information with third parties for marketing purposes. We may share data with trusted service providers (email platform, reservation system) solely to operate our services.</p>
+
+                <h4>Your Rights</h4>
+                <p>You may request to view, correct, or delete your personal data at any time by emailing <a href="mailto:privacy@emberandoak.com" style="color:var(--accent);">privacy@emberandoak.com</a>. You may unsubscribe from marketing emails at any time using the link in each email.</p>
+
+                <h4>Cookies</h4>
+                <p>This website uses essential cookies for functionality and analytics cookies (anonymized) to understand site usage. No tracking cookies from third-party advertisers are used.</p>
+
+                <h4>Contact</h4>
+                <p>For privacy-related inquiries: <a href="mailto:privacy@emberandoak.com" style="color:var(--accent);">privacy@emberandoak.com</a> or write to: Ember & Oak Restaurant Group, 142 Broad Street, New York, NY 10004.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TERMS MODAL ===== -->
+<div class="modal-overlay page-modal" id="termsModal" role="dialog" aria-modal="true" aria-label="Terms of Service">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Terms of Service</h3>
+            <button class="modal-close" data-close="termsModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>Terms of Service — Ember & Oak Restaurant Group</h4>
+                <p><strong>Last updated:</strong> January 1, 2024</p>
+
+                <h4>Reservations</h4>
+                <p>Reservations are held for 15 minutes past the booked time. After that, your table may be released. For parties of 7 or more, a credit card may be required to hold the reservation. Cancellations for large parties must be made at least 24 hours in advance to avoid a $25/person fee.</p>
+
+                <h4>Gift Cards</h4>
+                <p>Gift cards are non-refundable and never expire. They may be used at any Ember & Oak location for food, beverage, and gratuity. Lost or stolen gift cards cannot be replaced without proof of purchase.</p>
+
+                <h4>Website Content</h4>
+                <p>Menu items, prices, and availability are subject to change without notice. While we strive for accuracy, we cannot guarantee that all information on this website is always current. Images are representative.</p>
+
+                <h4>Allergens & Dietary Information</h4>
+                <p>We make every effort to accommodate dietary needs. However, our kitchens handle common allergens (nuts, dairy, gluten, shellfish, soy, eggs). We cannot guarantee a completely allergen-free environment. Please inform your server of any allergies.</p>
+
+                <h4>Intellectual Property</h4>
+                <p>All content on this website — including text, images, logos, and design — is the property of Ember & Oak Restaurant Group and may not be reproduced without written permission.</p>
+
+                <h4>Limitation of Liability</h4>
+                <p>Ember & Oak is not liable for any indirect, incidental, or consequential damages arising from the use of this website or our services. Our total liability shall not exceed the amount paid for the service in question.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ACCESSIBILITY MODAL ===== -->
+<div class="modal-overlay page-modal" id="accessibilityModal" role="dialog" aria-modal="true" aria-label="Accessibility">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Accessibility Statement</h3>
+            <button class="modal-close" data-close="accessibilityModal" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="18"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="page-content">
+                <h4>Our Commitment to Accessibility</h4>
+                <p>Ember & Oak Restaurant Group is committed to ensuring digital accessibility for people with disabilities. We continually improve the user experience for everyone and apply relevant accessibility standards.</p>
+
+                <h4>Website Accessibility</h4>
+                <p>This website aims to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. We use semantic HTML, provide alt text for images, ensure keyboard navigation, maintain sufficient color contrast, and use ARIA attributes where needed.</p>
+
+                <h4>What We Offer</h4>
+                <ul>
+                    <li>Full keyboard navigation throughout the site</li>
+                    <li>Screen reader compatible markup</li>
+                    <li>High contrast text on all backgrounds</li>
+                    <li>Resizable text that maintains readability</li>
+                    <li>No content that flashes more than 3 times per second</li>
+                    <li>Clear, consistent navigation structure</li>
+                </ul>
+
+                <h4>Restaurant Accessibility</h4>
+                <p>All three locations are ADA compliant with wheelchair-accessible entrances, restrooms, and dining areas. We provide large-print menus upon request. Service animals are always welcome.</p>
+
+                <h4>Feedback</h4>
+                <p>If you encounter any accessibility barriers on our website or at our restaurants, please let us know so we can address them. Contact us at <a href="mailto:accessibility@emberandoak.com" style="color:var(--accent);">accessibility@emberandoak.com</a> or call <a href="tel:+12125550100" style="color:var(--accent);">(212) 555-0100</a>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <span class="iconify" data-icon="lucide:chevron-up" data-width="20"></span>
+</button>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+    "@context":"https://schema.org","@type":"Restaurant","name":"Ember & Oak",
+    "image":"https://picsum.photos/seed/ember-hero-og/1200/630.jpg",
+    "url":"https://www.emberandoak.com","telephone":"+12125550100",
+    "email":"hello@emberandoak.com","servesCuisine":["Modern American","Wood-Fired"],
+    "priceRange":"$$$","description":"Modern American wood-fired cuisine across three New York locations.",
+    "foundingDate":"2015","hasMenu":"https://www.emberandoak.com/#menu",
+    "acceptsReservations":"true",
+    "address":[
+        {"@type":"PostalAddress","streetAddress":"142 Broad Street","addressLocality":"New York","addressRegion":"NY","postalCode":"10004","addressCountry":"US"},
+        {"@type":"PostalAddress","streetAddress":"308 West 46th Street","addressLocality":"New York","addressRegion":"NY","postalCode":"10036","addressCountry":"US"},
+        {"@type":"PostalAddress","streetAddress":"45 Pier 6 Promenade","addressLocality":"Brooklyn","addressRegion":"NY","postalCode":"11201","addressCountry":"US"}
+    ],
+    "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"2400"}
+}
+</script>
+
+<script>
+// ===== UTILITY: TOAST NOTIFICATIONS =====
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    const icons = { success: 'lucide:check-circle', error: 'lucide:alert-circle', info: 'lucide:info' };
+    toast.innerHTML = `<span class="iconify" data-icon="${icons[type] || icons.info}"></span><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.add('removing');
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+// ===== UTILITY: FORM VALIDATION =====
+function validateField(input) {
+    const group = input.closest('.form-group');
+    if (!group) return true;
+    let valid = true;
+    if (input.required && !input.value.trim()) valid = false;
+    if (input.type === 'email' && input.value.trim()) {
+        valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+    }
+    if (input.type === 'url' && input.value.trim()) {
+        valid = /^https?:\/\/.+\..+/.test(input.value.trim());
+    }
+    group.classList.toggle('error', !valid);
+    return valid;
+}
+
+function validateForm(form) {
+    const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+    let allValid = true;
+    inputs.forEach(input => {
+        if (!validateField(input)) allValid = false;
+    });
+    return allValid;
+}
+
+// Attach live validation on blur
+document.addEventListener('input', (e) => {
+    if (e.target.matches('input, select, textarea')) {
+        const group = e.target.closest('.form-group');
+        if (group && group.classList.contains('error')) {
+            validateField(e.target);
+        }
+    }
+});
+
+// ===== UTILITY: MODAL MANAGEMENT =====
+let activeModal = null;
+
+function openModal(id) {
+    if (activeModal) closeAllModals();
+    const overlay = document.getElementById(id);
+    if (!overlay) return;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    activeModal = id;
+    // Focus first input after animation
+    setTimeout(() => {
+        const firstInput = overlay.querySelector('input:not([type="hidden"]), select, textarea');
+        if (firstInput) firstInput.focus();
+    }, 350);
+}
+
+function closeAllModals() {
+    document.querySelectorAll('.modal-overlay.open').forEach(o => o.classList.remove('open'));
+    document.body.style.overflow = '';
+    activeModal = null;
+}
+
+function closeModal(id) {
+    const overlay = document.getElementById(id);
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    activeModal = null;
+}
+
+// Close buttons with data-close attribute
+document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+});
+
+// Click outside to close
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal(overlay.id);
+    });
+});
+
+// Escape key closes modals
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeModal) closeAllModals();
+});
+
+// ===== NAVIGATION SCROLL =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.pageYOffset > 60);
+}, { passive: true });
+
+// ===== MOBILE MENU =====
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+
+navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('active');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    });
+});
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== MENU TABS =====
+document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+        document.getElementById('cat-' + tab.dataset.category).classList.add('active');
+    });
+});
+
+// ===== RESERVATION MODAL =====
+function openReservation(location) {
+    const form = document.getElementById('reservationForm');
+    const success = document.getElementById('reservationSuccess');
+    form.style.display = '';
+    form.reset();
+    form.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
+    success.style.display = 'none';
+    // Set min date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('resDate').min = today;
+    // Pre-select location
+    if (location) {
+        const sel = document.getElementById('resLocation');
+        for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === location || sel.options[i].text.includes(location)) {
+                sel.selectedIndex = i;
+                break;
+            }
+        }
+    }
+    openModal('reservationModal');
+}
+
+// All reserve triggers
+document.getElementById('heroReserveBtn').addEventListener('click', (e) => { e.preventDefault(); openReservation(); });
+document.getElementById('navReserveBtn').addEventListener('click', (e) => { e.preventDefault(); openReservation(); });
+document.querySelectorAll('.menu-reserve-trigger').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); openReservation(); }));
+document.querySelectorAll('.location-reserve-btn').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); openReservation(b.dataset.location); }));
+document.querySelector('.mobile-reserve-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    mobileMenu.classList.remove('open');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+    openReservation();
+});
+
+// Reservation form submit
+document.getElementById('reservationForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm(e.target)) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    const loc = document.getElementById('resLocation').value;
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    const party = document.getElementById('resParty').value;
+    const name = document.getElementById('resName').value;
+    document.getElementById('resConfirmDetails').textContent =
+        `${loc} · ${new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} · ${time} · ${party}`;
+    e.target.style.display = 'none';
+    document.getElementById('reservationSuccess').style.display = '';
+    showToast(`Reservation confirmed for ${name}`, 'success');
+});
+
+// ===== NEWSLETTER =====
+document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('newsletterEmail');
+    if (!validateField(email)) {
+        showToast('Please enter a valid email address', 'error');
+        return;
+    }
+    e.target.style.display = 'none';
+    document.getElementById('newsletterSuccess').style.display = '';
+    showToast('Welcome to the table!', 'success');
+});
+
+// ===== CONTACT FORM =====
+document.getElementById('contactSubmitBtn').addEventListener('click', () => {
+    const form = document.getElementById('contactFormFields');
+    const fields = form.querySelectorAll('input[required], select[required], textarea[required]');
+    let valid = true;
+    fields.forEach(f => { if (!validateField(f)) valid = false; });
+    if (!valid) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    form.style.display = 'none';
+    document.getElementById('contactSuccess').style.display = '';
+    showToast('Message sent successfully!', 'success');
+});
+
+document.getElementById('contactResetBtn').addEventListener('click', () => {
+    document.getElementById('contactFormFields').style.display = '';
+    document.getElementById('contactSuccess').style.display = 'none';
+    const fields = document.getElementById('contactFormFields').querySelectorAll('input, select, textarea');
+    fields.forEach(f => { f.value = ''; const g = f.closest('.form-group'); if (g) g.classList.remove('error'); });
+});
+
+// ===== CAREERS CONTACT LINK =====
+document.getElementById('careersContactLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal('careersModal');
+});
+
+// ===== GIFT CARDS =====
+let selectedGiftAmount = 200;
+document.querySelectorAll('.gift-amount').forEach(el => {
+    el.addEventListener('click', () => {
+        document.querySelectorAll('.gift-amount').forEach(a => a.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedGiftAmount = parseInt(el.dataset.amount);
+        document.getElementById('giftTotalDisplay').textContent = selectedGiftAmount;
+    });
+});
+
+document.getElementById('giftCardForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm(e.target)) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    const recipientName = document.getElementById('giftRecipientName').value;
+    showToast(`Gift card ($${selectedGiftAmount}) sent to ${recipientName}!`, 'success');
+    closeModal('giftCardsModal');
+    e.target.reset();
+    document.querySelectorAll('.gift-amount').forEach(a => a.classList.remove('selected'));
+    document.querySelector('.gift-amount[data-amount="200"]').classList.add('selected');
+    selectedGiftAmount = 200;
+    document.getElementById('giftTotalDisplay').textContent = '200';
+});
+
+// ===== JOB APPLICATION =====
+document.querySelectorAll('.job-apply-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const jobTitle = btn.dataset.job;
+        document.getElementById('jobApplyTitle').textContent = `Apply: ${jobTitle}`;
+        document.getElementById('jobApplyForm').style.display = '';
+        document.getElementById('jobApplyForm').reset();
+        document.getElementById('jobApplyForm').querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
+        document.getElementById('jobApplySuccess').style.display = 'none';
+        // Close careers modal first, then open apply modal
+        closeModal('careersModal');
+        setTimeout(() => openModal('jobApplyModal'), 350);
+    });
+});
+
+document.getElementById('jobApplyForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm(e.target)) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+    }
+    const name = document.getElementById('jobName').value;
+    e.target.style.display = 'none';
+    document.getElementById('jobApplySuccess').style.display = '';
+    showToast(`Application submitted by ${name}`, 'success');
+});
+
+// ===== FOOTER PAGE LINKS =====
+document.querySelectorAll('.footer-page-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.dataset.page;
+        const modalMap = {
+            'gift-cards': 'giftCardsModal',
+            'careers': 'careersModal',
+            'press': 'pressModal',
+            'sustainability': 'sustainabilityModal',
+            'privacy': 'privacyModal',
+            'terms': 'termsModal',
+            'accessibility': 'accessibilityModal'
+        };
+        if (modalMap[page]) openModal(modalMap[page]);
+    });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+            e.preventDefault();
+            const navHeight = nav.offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+    });
+});
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.pageYOffset > 600);
+}, { passive: true });
+
+backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
